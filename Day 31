@@ -1,0 +1,43 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("day31_seaborn.csv")
+
+# 1️⃣ Histogram — Income distribution
+plt.figure(figsize=(8, 6))
+sns.histplot(df["income"], bins=20, kde=True)
+plt.title("Income Distribution")
+plt.xlabel("Income")
+plt.ylabel("Frequency")
+plt.savefig("histogram_income.png")
+plt.clf()
+
+# 2️⃣ KDE — Age distribution
+plt.figure(figsize=(8, 6))
+sns.kdeplot(df["age"], fill=True)
+plt.title("Age Distribution (KDE)")
+plt.xlabel("Age")
+plt.savefig("kde_age.png")
+plt.clf()
+
+# 3️⃣ Boxplot — Income by segment
+plt.figure(figsize=(8, 6))
+sns.boxplot(x="segment", y="income", data=df)
+plt.title("Income by Segment")
+plt.xlabel("Segment")
+plt.ylabel("Income")
+plt.savefig("boxplot_segment_income.png")
+plt.clf()
+
+# 4️⃣ Countplot — Count by segment
+plt.figure(figsize=(8, 6))
+sns.countplot(x="segment", data=df)
+plt.title("Count of Each Segment")
+plt.xlabel("Segment")
+plt.ylabel("Count")
+plt.savefig("countplot_segment.png")
+plt.clf()
+
+print("Completed Day 31 plots!")
